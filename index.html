@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortune Telling</title>
+
+  <link rel="stylesheet" href="https://use.typekit.net/brt5hgj.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div id="page-glow"></div>
+
+  <main id="app-shell">
+    <section id="left-stage">
+      <div id="stage-frame">
+        <div id="yellow-frame">
+          <div class="text-band top layer-1"><span>FORTUNETELLING FORTUNETELLING FORTUN</span></div>
+          <div class="text-band top layer-2"><span>FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING</span></div>
+          <div class="text-band top layer-3"><span>FORTUNETELLING FORTUNETELLING FORTUNETELLING</span></div>
+          <div class="text-band top layer-4"><span>FORTUNETELLING FORTUNETELLING FORTUNE</span></div>
+
+          <div class="text-band bottom layer-1"><span>FORTUNETELLING FORTUNETELLING FORTUN</span></div>
+          <div class="text-band bottom layer-2"><span>FORTUNETELLING FORTUNETELLING FORTUNETELLING FORTUNETELLING</span></div>
+          <div class="text-band bottom layer-3"><span>FORTUNETELLING FORTUNETELLING FORTUNETELLING</span></div>
+          <div class="text-band bottom layer-4"><span>FORTUNETELLING FORTUNETELLING FORTUNE</span></div>
+
+          <div class="text-band left layer-1"><span>FORTUNETELLING FORTUNETELLING</span></div>
+          <div class="text-band left layer-2"><span>FORTUNETELLING FORTUNE</span></div>
+          <div class="text-band left layer-3"><span>FORTUNETELLING FORTUNE</span></div>
+          <div class="text-band left layer-4"><span>FORTUNETELLING</span></div>
+
+          <div class="text-band right layer-1"><span>FORTUNETELLING FORTUNETELLING</span></div>
+          <div class="text-band right layer-2"><span>FORTUNETELLING FORTUNE</span></div>
+          <div class="text-band right layer-3"><span>FORTUNETELLING FORTUNE</span></div>
+          <div class="text-band right layer-4"><span>FORTUNETELLING</span></div>
+
+          <div id="stage-inner">
+            <div id="vision-warning" class="active">
+              <div id="vision-warning-inner">
+                <div class="warning-title">MOVE YOUR HAND CLOSER</div>
+                <div class="warning-text">
+                  Bring your hand closer to the camera until it can be clearly detected.
+                  Once the system is ready, make a fist to gather the coins. Open your hand to throw.
+                </div>
+              </div>
+            </div>
+
+            <div id="stage-blur-layer">
+              <div id="top-instructions">
+                <div id="status-title">FORTUNE TELLING</div>
+                <div id="status-desc">INITIALIZING...</div>
+              </div>
+
+              <div id="table-wrap">
+                <div id="divination-table">
+                  <div class="coin-slot">
+                    <div class="coin" id="c1">
+                      <div class="side heads"></div>
+                      <div class="side tails"></div>
+                    </div>
+                  </div>
+                  <div class="coin-slot">
+                    <div class="coin" id="c2">
+                      <div class="side heads"></div>
+                      <div class="side tails"></div>
+                    </div>
+                  </div>
+                  <div class="coin-slot">
+                    <div class="coin" id="c3">
+                      <div class="side heads"></div>
+                      <div class="side tails"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="right-panel">
+      <section id="rt-top-banner" class="rt-block exportable">
+        <div id="rt-topline">FORTUNE GUIDES THE MOMENT</div>
+      </section>
+
+      <section id="rt-date" class="rt-block exportable">
+        <div class="rt-date-row">
+          <div id="rt-year">2026</div>
+          <div id="rt-month">APRIL</div>
+          <div id="rt-day">16</div>
+        </div>
+        <div class="rt-date-bottom">
+          <div id="rt-weekday">WEDNESDAY</div>
+          <div id="distance-state">WAITING FOR CAMERA...</div>
+        </div>
+      </section>
+
+      <section id="rt-center" class="rt-block exportable">
+        <div class="hex-side">
+          <div class="hex-label">PRIMARY</div>
+          <div id="primary-hexagram-title" class="hex-title">WAITING</div>
+          <div id="primary-trigrams" class="hex-sub">Complete six throws</div>
+          <div id="primary-lines" class="hexagram-lines"></div>
+        </div>
+
+        <div id="poster-camera-wrap">
+          <div id="poster-camera-frame">
+            <video id="display-video" autoplay playsinline muted></video>
+            <img id="poster-still" alt="Captured frame">
+            <div id="camera-overlay-top">DIVINATION RECORD</div>
+
+            <div id="camera-center-meta">
+              <div id="throw-progress">0 / 6</div>
+            </div>
+
+            <div id="camera-overlay-bottom">LIVE VISION</div>
+          </div>
+
+          <div id="mobile-instruction">
+            <div class="mobile-instruction-title">HOW TO PLAY</div>
+            <div class="mobile-instruction-text">
+              Move your hand closer to the camera. Make a fist to gather the coins. Open your hand to throw. Repeat until all six lines are formed.
+            </div>
+          </div>
+        </div>
+
+        <div class="hex-side">
+          <div class="hex-label">CHANGING</div>
+          <div id="changed-hexagram-title" class="hex-title">WAITING</div>
+          <div id="changed-trigrams" class="hex-sub">Will appear after six throws</div>
+          <div id="changed-lines" class="hexagram-lines"></div>
+        </div>
+      </section>
+
+      <section id="rt-mini-log" class="rt-block exportable">
+        <div class="mini-log-label">CAST LOG</div>
+        <div id="mini-log-text">No lines cast yet.</div>
+      </section>
+
+      <section id="rt-reading" class="rt-block exportable">
+        <div class="reading-head">READING ADVICE</div>
+
+        <div id="reading-empty"></div>
+
+        <div id="reading-content" class="hidden">
+          <div class="reading-item">
+            <div class="reading-key">PRIMARY</div>
+            <div id="primary-text" class="reading-value"></div>
+          </div>
+
+          <div class="reading-item">
+            <div class="reading-key">CHANGING</div>
+            <div id="changed-text" class="reading-value"></div>
+          </div>
+
+          <div class="reading-item">
+            <div class="reading-key">MOVING</div>
+            <div id="moving-lines-text" class="reading-value"></div>
+          </div>
+
+          <div class="reading-item final-reading-item">
+            <div class="reading-key">READING</div>
+            <div id="final-reading" class="reading-value"></div>
+          </div>
+        </div>
+
+        <div class="reading-export-row">
+          <button id="export-btn" type="button">SAVE / EXPORT</button>
+        </div>
+      </section>
+
+      <section id="rt-actions" class="rt-block no-export">
+        <button id="reset-btn" type="button">START OVER</button>
+      </section>
+    </aside>
+  </main>
+
+  <video id="analysis-video" autoplay playsinline muted></video>
+  <canvas id="capture-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
